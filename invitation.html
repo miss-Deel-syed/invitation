@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e6">
+  <meta name="description" content="A wedding invitation for Mohtishim and Rida.">
+  <title>Wedding Invitation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f3ea;
+      --paper-deep: #eee7d9;
+      --ink: #20352c;
+      --muted: #68756a;
+      --green: #355443;
+      --green-dark: #20392e;
+      --gold: #b99558;
+      --line: rgba(53, 84, 67, .18);
+      --white: #fffdf8;
+      --shadow: 0 22px 60px rgba(37, 47, 37, .1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(185, 149, 88, .08), transparent 28rem),
+        radial-gradient(ellipse at 88% 55%, rgba(53, 84, 67, .07), transparent 30rem),
+        var(--paper);
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      line-height: 1.65;
+    }
+
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .entry-screen {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: grid;
+      min-height: 100svh;
+      padding: 1.25rem;
+      place-items: center;
+      overflow: auto;
+      background:
+        radial-gradient(ellipse at center, rgba(255, 253, 248, .92), rgba(247, 243, 234, .78) 47%, rgba(230, 222, 204, .8)),
+        var(--paper);
+    }
+
+    .entry-screen[hidden],
+    .invitation[hidden] {
+      display: none;
+    }
+
+    .entry-button {
+      position: relative;
+      display: grid;
+      width: min(100%, 34rem);
+      min-height: min(76svh, 42rem);
+      padding: 3rem 2rem;
+      place-content: center;
+      justify-items: center;
+      border: 1px solid rgba(185, 149, 88, .62);
+      border-radius: 48% 48% 45% 45% / 12% 12% 9% 9%;
+      color: var(--green-dark);
+      background: rgba(255, 253, 248, .55);
+      box-shadow: inset 0 0 0 9px rgba(255, 253, 248, .66), inset 0 0 0 10px rgba(185, 149, 88, .24);
+      cursor: pointer;
+      transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
+    }
+
+    .entry-button::before,
+    .entry-button::after {
+      position: absolute;
+      width: 7rem;
+      height: 7rem;
+      border: 1px solid rgba(185, 149, 88, .3);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .entry-button::before {
+      top: 1.25rem;
+      left: 1.25rem;
+    }
+
+    .entry-button::after {
+      right: 1.25rem;
+      bottom: 1.25rem;
+    }
+
+    .entry-button:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 253, 248, .83);
+      box-shadow: inset 0 0 0 9px rgba(255, 253, 248, .8), inset 0 0 0 10px rgba(185, 149, 88, .38), 0 24px 60px rgba(37, 47, 37, .12);
+    }
+
+    .entry-flower {
+      margin-bottom: .5rem;
+      color: var(--gold);
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .initials {
+      font-size: clamp(4.5rem, 19vw, 8rem);
+      font-weight: 400;
+      letter-spacing: .035em;
+      line-height: 1.1;
+    }
+
+    .entry-ampersand {
+      padding: 0 .11em;
+      color: var(--gold);
+      font-size: .6em;
+      font-style: italic;
+    }
+
+    .entry-instruction {
+      margin: 1.5rem 0 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .page-wrap {
+      width: min(100% - 2rem, 68rem);
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 1.3rem;
+      border-bottom: 1px solid var(--line);
+      font-family: Arial, sans-serif;
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .topbar-mark {
+      color: var(--green);
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      letter-spacing: .04em;
+      text-transform: none;
+    }
+
+    .topbar a {
+      text-decoration: none;
+    }
+
+    .topbar a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 38rem;
+      padding: 5rem 1rem 5.5rem;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      width: 16rem;
+      height: 16rem;
+      border: 1px solid rgba(185, 149, 88, .25);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: 3rem;
+      left: -11rem;
+      box-shadow: 0 0 0 1.3rem rgba(185, 149, 88, .04), 0 0 0 2.6rem rgba(185, 149, 88, .04);
+    }
+
+    .hero::after {
+      right: -11rem;
+      bottom: 2rem;
+      box-shadow: 0 0 0 1.3rem rgba(185, 149, 88, .04), 0 0 0 2.6rem rgba(185, 149, 88, .04);
+    }
+
+    .eyebrow {
+      margin: 0 0 .7rem;
+      color: var(--gold);
+      font-family: Arial, sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: var(--green-dark);
+      font-size: clamp(3rem, 8vw, 6.4rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1.06;
+    }
+
+    .hero h1 span {
+      display: block;
+      margin: .15em 0;
+      color: var(--gold);
+      font-size: .48em;
+      font-style: italic;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 29rem;
+      margin: 1.4rem auto 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      margin-top: 2rem;
+      color: var(--gold);
+    }
+
+    .ornament::before,
+    .ornament::after {
+      width: 3.3rem;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+
+    .section {
+      padding: 4.5rem clamp(1.2rem, 5vw, 4rem);
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .section h2 {
+      margin: 0;
+      color: var(--green-dark);
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    .section-intro {
+      max-width: 35rem;
+      margin: .8rem auto 0;
+      color: var(--muted);
+    }
+
+    .family-grid,
+    .detail-grid,
+    .blessing-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2.4rem;
+    }
+
+    .family-grid,
+    .detail-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .blessing-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .info-card,
+    .blessing-card {
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: rgba(255, 253, 248, .68);
+      box-shadow: 0 8px 26px rgba(37, 47, 37, .035);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .info-card:hover,
+    .blessing-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(185, 149, 88, .72);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .info-card {
+      min-height: 12rem;
+      padding: 1.8rem 1.4rem;
+    }
+
+    .card-symbol {
+      display: block;
+      margin-bottom: .65rem;
+      color: var(--gold);
+      font-size: 1.55rem;
+      line-height: 1.2;
+    }
+
+    .card-label {
+      display: block;
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: .67rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .info-card h3 {
+      margin: 0;
+      color: var(--green-dark);
+      font-size: 1.42rem;
+      font-weight: 400;
+    }
+
+    .info-card p {
+      margin: .45rem 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .event-band {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2.4rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(185, 149, 88, .4);
+      border-radius: 1rem;
+      background: rgba(238, 231, 217, .58);
+    }
+
+    .event-item {
+      padding: .7rem;
+      border-radius: .7rem;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .event-item:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 253, 248, .72);
+    }
+
+    .event-item strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+
+    .event-item span {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: .74rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .location-pending {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      margin-top: 1rem;
+      padding: .7rem 1.1rem;
+      border: 1px dashed rgba(53, 84, 67, .3);
+      border-radius: 99px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: .8rem;
+    }
+
+    .blessings-section {
+      padding-bottom: 5rem;
+      background: linear-gradient(180deg, transparent, rgba(238, 231, 217, .48));
+    }
+
+    .blessing-card {
+      display: flex;
+      min-height: 14rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1.5rem 1.1rem;
+      color: var(--ink);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .blessing-card[aria-pressed="true"] {
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: 0 0 0 2px rgba(185, 149, 88, .17), var(--shadow);
+    }
+
+    .blessing-icon {
+      display: grid;
+      width: 3rem;
+      height: 3rem;
+      margin-bottom: .85rem;
+      place-items: center;
+      border: 1px solid rgba(185, 149, 88, .5);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 1.25rem;
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .blessing-card:hover .blessing-icon,
+    .blessing-card[aria-pressed="true"] .blessing-icon {
+      transform: rotate(-8deg) scale(1.08);
+      background: rgba(185, 149, 88, .1);
+    }
+
+    .blessing-card strong {
+      margin-bottom: .4rem;
+      color: var(--green-dark);
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+
+    .blessing-card span:last-child {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .blessing-form {
+      max-width: 42rem;
+      margin: 2rem auto 0;
+      text-align: left;
+    }
+
+    .blessing-form label {
+      display: block;
+      margin-bottom: .5rem;
+      color: var(--green-dark);
+      font-family: Arial, sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .blessing-form textarea {
+      display: block;
+      width: 100%;
+      min-height: 8rem;
+      padding: 1rem;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    .blessing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .8rem;
+      margin-top: 1rem;
+    }
+
+    .action-link,
+    .copy-button {
+      display: inline-flex;
+      min-height: 2.9rem;
+      align-items: center;
+      justify-content: center;
+      padding: .7rem 1.25rem;
+      border: 1px solid var(--green);
+      border-radius: 99px;
+      color: var(--white);
+      background: var(--green);
+      font-family: Arial, sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .action-link:hover,
+    .copy-button:hover {
+      transform: translateY(-2px);
+      color: var(--green);
+      background: transparent;
+    }
+
+    .copy-button {
+      color: var(--green);
+      background: transparent;
+    }
+
+    .copy-button:hover {
+      color: var(--white);
+      background: var(--green);
+    }
+
+    .form-note {
+      min-height: 1.5em;
+      margin: .8rem 0 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: .78rem;
+    }
+
+    .footer {
+      padding: 1.4rem 1rem 2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    .footer-mark {
+      display: block;
+      margin-bottom: .4rem;
+      color: var(--gold);
+      font-size: 1.25rem;
+    }
+
+    @media (max-width: 680px) {
+      .page-wrap {
+        width: min(100% - 1.2rem, 68rem);
+      }
+
+      .topbar {
+        font-size: .62rem;
+      }
+
+      .hero {
+        min-height: 31rem;
+        padding-block: 4rem;
+      }
+
+      .section {
+        padding-block: 3.5rem;
+      }
+
+      .family-grid,
+      .detail-grid,
+      .blessing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-card {
+        min-height: auto;
+      }
+
+      .event-band {
+        grid-template-columns: 1fr;
+        gap: .3rem;
+        padding: 1rem;
+      }
+
+      .event-item + .event-item {
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="entry-screen" id="entry-screen" aria-label="Wedding invitation cover">
+    <button class="entry-button" id="open-invitation" type="button" aria-label="Open wedding invitation">
+      <span class="entry-flower" aria-hidden="true">❀</span>
+      <span class="initials">M<span class="entry-ampersand">&amp;</span>R</span>
+      <span class="entry-instruction">Tap to open</span>
+    </button>
+  </section>
+
+  <main class="invitation" id="invitation" hidden>
+    <div class="page-wrap">
+      <header class="topbar">
+        <a class="topbar-mark" href="#home" aria-label="Mohtishim and Rida, back to top">M &amp; R</a>
+        <a href="#blessings">Send your blessings</a>
+      </header>
+
+      <section class="hero" id="home" aria-labelledby="couple-names">
+        <div>
+          <p class="eyebrow">Together with their families</p>
+          <h1 id="couple-names">Mohtishim <span>&amp;</span> Rida</h1>
+          <p class="hero-copy">With grateful hearts, we invite you to celebrate the beginning of our forever.</p>
+          <div class="ornament" aria-hidden="true">❀</div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="families-title">
+        <p class="eyebrow">With the blessings of</p>
+        <h2 id="families-title">Our families</h2>
+        <p class="section-intro">We would be delighted to celebrate this special day with you and our loved ones.</p>
+        <div class="family-grid">
+          <article class="info-card">
+            <span class="card-symbol" aria-hidden="true">❀</span>
+            <span class="card-label">Mohtishim's family</span>
+            <h3>Family details</h3>
+            <p>Names and family wording to be announced</p>
+          </article>
+          <article class="info-card">
+            <span class="card-symbol" aria-hidden="true">❀</span>
+            <span class="card-label">Rida's family</span>
+            <h3>Family details</h3>
+            <p>Names and family wording to be announced</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="celebration-title">
+        <p class="eyebrow">A day to remember</p>
+        <h2 id="celebration-title">The celebration</h2>
+        <p class="section-intro">The details are being lovingly prepared. Please check back for the confirmed celebration plans.</p>
+        <div class="detail-grid">
+          <article class="info-card">
+            <span class="card-symbol" aria-hidden="true">✧</span>
+            <span class="card-label">The atmosphere</span>
+            <h3>Event theme</h3>
+            <p>Theme to be announced</p>
+          </article>
+          <article class="info-card">
+            <span class="card-symbol" aria-hidden="true">⌖</span>
+            <span class="card-label">Where we'll gather</span>
+            <h3>Venue</h3>
+            <p>Venue and location to be announced</p>
+          </article>
+        </div>
+        <p class="location-pending">
+          <span aria-hidden="true">⌖</span> Location details coming soon
+        </p>
+        <div class="event-band" aria-label="Event day details">
+          <div class="event-item">
+            <strong>To be announced</strong>
+            <span>Wedding day</span>
+          </div>
+          <div class="event-item">
+            <strong>To be announced</strong>
+            <span>Time</span>
+          </div>
+          <div class="event-item">
+            <strong>To be announced</strong>
+            <span>Schedule</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section blessings-section" id="blessings" aria-labelledby="blessings-title">
+        <p class="eyebrow">A little note, a lot of love</p>
+        <h2 id="blessings-title">Send your blessings</h2>
+        <p class="section-intro">Choose a thought to start with, make it your own, and share it with us on WhatsApp.</p>
+
+        <div class="blessing-grid" aria-label="Suggested blessings">
+          <button class="blessing-card" type="button" aria-pressed="true" data-message="Wishing Mohtishim & Rida a lifetime filled with love, understanding, and countless beautiful moments.">
+            <span class="blessing-icon" aria-hidden="true">♡</span>
+            <strong>From the heart</strong>
+            <span>A heartfelt wish for a lifetime of love and understanding.</span>
+          </button>
+          <button class="blessing-card" type="button" aria-pressed="false" data-message="May every day of your life together bring new reasons to smile. Sending Mohtishim & Rida so much joy and warm wishes!">
+            <span class="blessing-icon" aria-hidden="true">✿</span>
+            <strong>Joy &amp; laughter</strong>
+            <span>A cheerful wish for shared smiles and happy memories.</span>
+          </button>
+          <button class="blessing-card" type="button" aria-pressed="false" data-message="May your union be blessed with peace, kindness, and a home filled with love. Best wishes to Mohtishim & Rida.">
+            <span class="blessing-icon" aria-hidden="true">✧</span>
+            <strong>With blessings</strong>
+            <span>A thoughtful wish for peace, kindness, and togetherness.</span>
+          </button>
+        </div>
+
+        <div class="blessing-form">
+          <label for="blessing-message">Your message</label>
+          <textarea id="blessing-message" rows="4">Wishing Mohtishim &amp; Rida a lifetime filled with love, understanding, and countless beautiful moments.</textarea>
+          <div class="blessing-actions">
+            <a class="action-link" id="whatsapp-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Continue to WhatsApp</a>
+            <button class="copy-button" id="copy-message" type="button">Copy message</button>
+          </div>
+          <p class="form-note" id="form-note" role="status" aria-live="polite">Your message will be ready to review in WhatsApp before you send it.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span class="footer-mark" aria-hidden="true">❀</span>
+        With love, Mohtishim &amp; Rida
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var entryScreen = document.getElementById("entry-screen");
+      var openButton = document.getElementById("open-invitation");
+      var invitation = document.getElementById("invitation");
+      var coupleHeading = document.getElementById("couple-names");
+      var messageField = document.getElementById("blessing-message");
+      var whatsappLink = document.getElementById("whatsapp-link");
+      var copyButton = document.getElementById("copy-message");
+      var formNote = document.getElementById("form-note");
+      var blessingCards = document.querySelectorAll(".blessing-card");
+
+      function updateWhatsAppLink() {
+        whatsappLink.href = "https://wa.me/?text=" + encodeURIComponent(messageField.value.trim());
+      }
+
+      openButton.addEventListener("click", function () {
+        entryScreen.hidden = true;
+        invitation.hidden = false;
+        coupleHeading.focus();
+      });
+
+      coupleHeading.setAttribute("tabindex", "-1");
+
+      blessingCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          blessingCards.forEach(function (otherCard) {
+            otherCard.setAttribute("aria-pressed", "false");
+          });
+          card.setAttribute("aria-pressed", "true");
+          messageField.value = card.getAttribute("data-message");
+          updateWhatsAppLink();
+          formNote.textContent = "Suggestion selected. You can edit your message before sharing.";
+        });
+      });
+
+      messageField.addEventListener("input", updateWhatsAppLink);
+
+      copyButton.addEventListener("click", function () {
+        var message = messageField.value.trim();
+        if (!message) {
+          formNote.textContent = "Write a message before copying it.";
+          messageField.focus();
+          return;
+        }
+
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          formNote.textContent = "Copy is not available here. Select your message above and copy it manually.";
+          messageField.focus();
+          messageField.select();
+          return;
+        }
+
+        navigator.clipboard.writeText(message).then(function () {
+          formNote.textContent = "Message copied. You can paste it into WhatsApp or another app.";
+        }).catch(function () {
+          formNote.textContent = "We couldn't copy the message. Select it above and copy it manually.";
+          messageField.focus();
+          messageField.select();
+        });
+      });
+
+      updateWhatsAppLink();
+    }());
+  </script>
+</body>
+</html>
